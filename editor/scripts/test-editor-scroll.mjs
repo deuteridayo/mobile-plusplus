@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { scrollEditorOnly } from '../lib/editor-scroll.ts';
+import { pinToVisualViewport } from '../lib/pin-to-visual-viewport.ts';
+
+const options = { y:'nearest', x:'nearest', yMargin:5, xMargin:5 };
+const scroller = { scrollTop:100, scrollHeight:2000, clientHeight:300, getBoundingClientRect:()=>({top:68}) };
+let caret = {top:360,bottom:374};
+const view = { scrollDOM:scroller, coordsAtPos:()=>caret };
+assert.equal(scrollEditorOnly(view,{head:0,assoc:1},options),true);
+assert.equal(scroller.scrollTop,122);
+caret = {top:50,bottom:64};
+scrollEditorOnly(view,{head:0,assoc:1},options);
+assert.equal(scroller.scrollTop,88);
+caret = {top:150,bottom:164};
+scrollEditorOnly(view,{head:0,assoc:1},options);
+assert.equal(scroller.scrollTop,88);
+caret = {top:4000,bottom:4014};
+scrollEditorOnly(view,{head:0,assoc:1},options);
+assert.equal(scroller.scrollTop,1700);
+console.log('PASS caret following changes only editor scroll; visible caret stays put; EOF clamps');
+
+const viewport = Object.assign(new EventTarget(),{height:360,offsetTop:140});
+const values = new Map();
+const doc = Object.assign(new EventTarget(),{documentElement:{style:{setProperty:(k,v)=>values.set(k,v),removeProperty:k=>values.delete(k)}}});
+const host = Object.assign(new EventTarget(),{visualViewport:viewport,document:doc,innerHeight:800,requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{}});
+const cleanup = pinToVisualViewport(host);
+const checkScreenPositions = () => {
+ const top = parseFloat(values.get('--visual-viewport-top'));
+ const height = parseFloat(values.get('--visual-viewport-height'));
+ assert.equal(top - viewport.offsetTop,0);
+ assert.equal(top + height - viewport.offsetTop,viewport.height);
+};
+checkScreenPositions();
+viewport.offsetTop = 210; viewport.dispatchEvent(new Event('scroll')); checkScreenPositions();
+viewport.height = 320; viewport.dispatchEvent(new Event('resize')); checkScreenPositions();
+viewport.offsetTop = 0; viewport.height = 800; viewport.dispatchEvent(new Event('resize')); checkScreenPositions();
+doc.hidden = true; doc.dispatchEvent(new Event('visibilitychange'));
+viewport.height = 410; viewport.offsetTop = 110;
+doc.hidden = false; doc.dispatchEvent(new Event('visibilitychange')); checkScreenPositions();
+viewport.height = 440; viewport.offsetTop = 90;
+host.dispatchEvent(new Event('pageshow')); checkScreenPositions();
+viewport.height = 470; viewport.offsetTop = 70;
+host.dispatchEvent(new Event('focus')); checkScreenPositions();
+cleanup(); assert.equal(values.size,0);
+host.dispatchEvent(new Event('pageshow')); doc.dispatchEvent(new Event('visibilitychange'));
+assert.equal(values.size,0);
+console.log('PASS iOS viewport pan, keyboard resize/close, screen anchoring and cleanup');

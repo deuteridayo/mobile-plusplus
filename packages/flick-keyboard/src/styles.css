@@ -1,0 +1,221 @@
+.flick-keyboard {
+  --flick-default-key-height: clamp(45px, calc(6.2dvh + 5px), 59px);
+  --flick-key-height: var(--flick-keyboard-key-height, var(--flick-default-key-height));
+  max-width: 540px;
+  margin: 0 auto;
+  padding-top: 6px;
+  padding-bottom: var(--flick-keyboard-bottom-gap, 15px);
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.flick-layout {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.flick-switches,
+.flick-utilities {
+  display: grid;
+  grid-template-rows: repeat(4, var(--flick-key-height));
+  gap: 6px;
+}
+.flick-switches {
+  grid-column: 1;
+}
+.flick-tab {
+  grid-row: 3;
+  font-size: 30px;
+}
+.flick-keyboard .flick-utilities .flick-space {
+  font-size: 13px;
+}
+.flick-utilities {
+  grid-column: 5;
+}
+.flick-grid {
+  grid-column: 2 / span 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, var(--flick-key-height));
+  gap: 6px;
+}
+.flick-keyboard .flick-key,
+.flick-keyboard .flick-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  min-width: 0;
+  width: 100%;
+  height: var(--flick-key-height);
+  border: 1px solid var(--flick-border, var(--border, #34516d));
+  background: var(--flick-secondary, var(--secondary, #18344f));
+  box-shadow: none;
+  color: var(--flick-foreground, var(--foreground, #edf6ff));
+  border-radius: 10px;
+  touch-action: none;
+  padding: 2px;
+  position: relative;
+  overflow: visible;
+  transform: none;
+  translate: none;
+  gap: 2px;
+  font:
+    16px/1.1 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-weight: 400;
+}
+.flick-keyboard .flick-key[data-active='true'],
+.flick-keyboard .flick-action:active {
+  background: #285a7b;
+  border-color: var(--flick-primary, var(--primary, #73cfff));
+}
+.flick-keyboard .flick-action[aria-pressed='true'] {
+  background: #285a7b;
+  border-color: var(--flick-primary, var(--primary, #73cfff));
+}
+.flick-keyboard .flick-page-switch {
+  font-size: clamp(13px, 3.9vw, 18px);
+}
+.flick-keyboard .flick-page-switch[aria-pressed='true'] {
+  background: #1b4260;
+  border-color: var(--flick-primary, var(--primary, #73cfff));
+}
+.flick-key-primary {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    24px/1 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+.flick-key[data-key-kind='group'] .flick-key-primary {
+  font-size: clamp(13px, 3.9vw, 18px);
+  letter-spacing: 0.5px;
+}
+.flick-key[data-flick-key='at'] .flick-key-primary {
+  font-size: clamp(12px, 3.5vw, 17px);
+  letter-spacing: 0;
+}
+.flick-key-hint {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font:
+    11px/1 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  color: var(--flick-muted-foreground, var(--muted-foreground, #a4b7ca));
+  white-space: nowrap;
+}
+.flick-key[data-flick-key='7'] .flick-key-hint {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+.flick-keyboard .flick-switches .flick-comment {
+  font-size: 10px;
+}
+.flick-utilities .flick-action > svg {
+  width: 24px;
+  height: 24px;
+}
+.flick-keyboard .flick-enter {
+  grid-row: 3 / span 2;
+  height: 100%;
+}
+.flick-utilities .flick-enter > svg {
+  width: 32px;
+  height: 32px;
+}
+.flick-preview {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 114px;
+  height: 114px;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px #0009);
+}
+.flick-option {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #4d82a7;
+  background: #1b4260;
+  color: var(--flick-foreground, var(--foreground, #edf6ff));
+  border-radius: 7px;
+  font:
+    20px/1 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+.flick-center {
+  left: 38px;
+  top: 38px;
+}
+.flick-option[data-long-value='true'] {
+  padding: 2px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 12px;
+}
+.flick-left {
+  left: 0;
+  top: 38px;
+}
+.flick-up {
+  left: 38px;
+  top: 0;
+}
+.flick-right {
+  left: 76px;
+  top: 38px;
+}
+.flick-down {
+  left: 38px;
+  top: 76px;
+}
+.flick-option[data-selected='true'] {
+  background: var(--flick-primary, var(--primary, #73cfff));
+  color: var(--flick-primary-foreground, var(--primary-foreground, #10243a));
+  border-color: #bdeaff;
+}
+.flick-key[data-active='true'] {
+  z-index: 60;
+}
+@media (max-height: 560px) {
+  .flick-keyboard {
+    --flick-default-key-height: 39px;
+  }
+  .flick-key-primary {
+    font-size: 20px;
+  }
+  .flick-key-hint {
+    font-size: 10px;
+  }
+}
+
+.flick-keyboard button:focus-visible {
+  outline: 2px solid var(--flick-primary, var(--primary, #73cfff));
+  outline-offset: 2px;
+}

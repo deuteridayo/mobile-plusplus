@@ -1,0 +1,25 @@
+@import 'mobile-flick-keyboard/styles.css';
+
+/* Layout integration for the external flick keyboard. */
+html:has(.flick-keyboard) {
+  --cursor-dock-height: calc(66px + var(--flick-keyboard-height, 270px));
+}
+.cursor-dock[data-custom-keyboard='true'] {
+  height: auto;
+  overflow: visible;
+  background: #10243a;
+  border-color: var(--border);
+  /* The keyboard's own bottom gap controls the spacing down to the screen edge. */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.keyboard-mode-toggle {
+  font-size: 11px;
+  color: #bdeaff;
+  gap: 6px;
+  min-height: 44px;
+}
+.keyboard-mode-toggle[aria-pressed='true'] {
+  color: #edf6ff;
+  background: #285a7b;
+  border-color: #73cfff;
+}

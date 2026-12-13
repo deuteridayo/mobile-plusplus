@@ -1,0 +1,142 @@
+.workspace-menu-panel.key-config-panel {
+  top: var(--visual-viewport-top, 0px);
+  bottom: auto;
+  height: var(--visual-viewport-height, 100dvh);
+}
+.key-config-panel .workspace-menu-heading h2 {
+  font-size: 20px;
+}
+.key-config-screen {
+  display: grid;
+  gap: 16px;
+  padding-top: 8px;
+}
+.key-config-help,
+.key-config-save-status {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.key-config-beta {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--primary);
+}
+.key-config-pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.key-config-pages,
+.key-config-grid {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.key-config-pages button {
+  min-height: 44px;
+}
+.key-config-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.key-config-key {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 56px;
+  gap: 3px;
+  border: 1px solid var(--border);
+}
+.key-config-key > span,
+.key-config-key > small {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.key-config-key > small {
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.key-config-key[data-configured='true'] {
+  border-style: dashed;
+}
+.key-config-key[aria-pressed='true'],
+.key-config-pages button[aria-pressed='true'] {
+  border: 1px solid var(--primary);
+  background: #285a7b;
+}
+.key-config-editor {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.key-config-editor legend {
+  padding-inline: 6px;
+  color: var(--primary);
+  font-size: 14px;
+}
+.key-config-directions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: '. up .' 'left center right' '. down .';
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.key-config-center {
+  grid-area: center;
+}
+.key-config-left {
+  grid-area: left;
+}
+.key-config-up {
+  grid-area: up;
+}
+.key-config-right {
+  grid-area: right;
+}
+.key-config-down {
+  grid-area: down;
+}
+.key-config-directions label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  font-size: 10px;
+  text-align: center;
+}
+.key-config-directions input {
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 16px;
+  text-align: center;
+}
+.key-config-directions input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.key-config-reset-key,
+.key-config-reset-all {
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+.key-config-reset-key {
+  margin-top: 12px;
+  font-size: 12px;
+}

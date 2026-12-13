@@ -1,0 +1,183 @@
+{
+  "version": "yowasp-clang-22.0.0-git20542-10-acl1.6-v1",
+  "files": {
+    "llvm.core.wasm": [
+      {
+        "file": "llvm.core.wasm.0.bin",
+        "bytes": 12582912,
+        "sha256": "253dfc8d5722374e606006e61e6640e6180e10fb1869d711e9ed379725e6be88"
+      },
+      {
+        "file": "llvm.core.wasm.1.bin",
+        "bytes": 12582912,
+        "sha256": "37632cc6ff3ddc9d4be631a09254d43a105304b1b28dcd79384be5480e6db2d9"
+      },
+      {
+        "file": "llvm.core.wasm.2.bin",
+        "bytes": 12582912,
+        "sha256": "f6f5089609d07f7936df30bc63da6ca14e2cad9a3b9d67b54618330a9941304d"
+      },
+      {
+        "file": "llvm.core.wasm.3.bin",
+        "bytes": 12582912,
+        "sha256": "54ea69b85127fff116dc4a5cdf62ccd6e7bdd7fa54f9e8dd55c7368b8f960591"
+      },
+      {
+        "file": "llvm.core.wasm.4.bin",
+        "bytes": 12582912,
+        "sha256": "bbe16459e12ea9c0bfc13cccc63bb99f8f59798d8e0cddc1908a7acb3d00045f"
+      },
+      {
+        "file": "llvm.core.wasm.5.bin",
+        "bytes": 12582912,
+        "sha256": "dd002b99789afe7c5b3b9be6737b6a026ce7a2b0d5b3476394e267914562e5cf"
+      },
+      {
+        "file": "llvm.core.wasm.6.bin",
+        "bytes": 34662,
+        "sha256": "b963d270d61570145a646fc256901271c01813278ec087009deb6160c1f99aef"
+      }
+    ],
+    "llvm.core2.wasm": [
+      {
+        "file": "llvm.core2.wasm.0.bin",
+        "bytes": 37626,
+        "sha256": "960c326eb9b5db7aedbc169540421587a2d3f3ff987e93d6ad5b4da43430ffd4"
+      }
+    ],
+    "llvm.core3.wasm": [
+      {
+        "file": "llvm.core3.wasm.0.bin",
+        "bytes": 5458,
+        "sha256": "63680c043192abac4700bbda6a78e4c19b139fa086b1e872d1c6915d37a428a8"
+      }
+    ],
+    "llvm.core4.wasm": [
+      {
+        "file": "llvm.core4.wasm.0.bin",
+        "bytes": 787,
+        "sha256": "f544dc9cc46f88a0f22d1b839a4fb0853dce2d6e231d880bd19754c59a5a234d"
+      }
+    ],
+    "llvm-resources.tar": [
+      {
+        "file": "llvm-resources.tar.0.bin",
+        "bytes": 12582912,
+        "sha256": "6c7fcc88b8ca3f40489ad958ba6dd4243c9ca262b5b519251e1c2cccf3f5f680"
+      },
+      {
+        "file": "llvm-resources.tar.1.bin",
+        "bytes": 12582912,
+        "sha256": "eb522ee1bed3e4e2838ea3dc2e4d173da2e33cf9781ecc7cd4b80c1d33760049"
+      },
+      {
+        "file": "llvm-resources.tar.2.bin",
+        "bytes": 4499456,
+        "sha256": "278f679ac60e1d4997765881a95d267ad8424db0d4985d8ecf8a19e110f0daf2"
+      }
+    ],
+    "headers.json": [
+      {
+        "file": "headers.json.0.bin",
+        "bytes": 75529,
+        "sha256": "d6a21f8346d0f6f8862740b088f97f73e2a35dada807646291bd83082fffe3e2"
+      }
+    ],
+    "iostream.pch": [
+      {
+        "file": "iostream.pch.0.bin",
+        "bytes": 12582912,
+        "sha256": "9201ea1e391a405bbd993705fe8ebef360d082497ba9da5b82d1f753ae0df278"
+      },
+      {
+        "file": "iostream.pch.1.bin",
+        "bytes": 108304,
+        "sha256": "b336531e8b7bf34fbece465b33acd965d7ebd451a6e75e0406080e7ea459ebb3"
+      }
+    ],
+    "bits.pch": [
+      {
+        "file": "bits.pch.0.bin",
+        "bytes": 12582912,
+        "sha256": "fbe565898cccbc7ef084193d97b6bf509cd5ebb69a72c41e3166333b3138c656"
+      },
+      {
+        "file": "bits.pch.1.bin",
+        "bytes": 12582912,
+        "sha256": "cf2c5f83a07e5ba11f644a14e958d85a030939f8d75d9799ea9cdc8210b46280"
+      },
+      {
+        "file": "bits.pch.2.bin",
+        "bytes": 4527928,
+        "sha256": "156f36166734b764d903be81886746fcf5d09ef9711ccc63d322730fcb3d7ba6"
+      }
+    ],
+    "cpp23.pch": [
+      {
+        "file": "cpp23.pch.0.bin",
+        "bytes": 12582912,
+        "sha256": "a5b3f6e69df00409858accb56605c04358c117b2067787033105eeb64bcd0850"
+      },
+      {
+        "file": "cpp23.pch.1.bin",
+        "bytes": 1185856,
+        "sha256": "44c55a39bab95bac8646125aa0ee2d8a2f7d2e5dd9fca81f2a2d4ec25a4b8a9d"
+      }
+    ],
+    "bits-acl.pch": [
+      {
+        "file": "bits-acl.pch.0.bin",
+        "bytes": 12582912,
+        "sha256": "b13beadcaa93638fb55efbf10398efa1f89eb107d634d7866bd6e9e22b351982"
+      },
+      {
+        "file": "bits-acl.pch.1.bin",
+        "bytes": 12582912,
+        "sha256": "389e0158e93b71c07396f073e50eff157965fe713a89e02b0b99df0630721f43"
+      },
+      {
+        "file": "bits-acl.pch.2.bin",
+        "bytes": 6352176,
+        "sha256": "d4870d483047016d87fbb02ef94111cdb0c533cf19de3a7e14cd0ddcae0cdf5d"
+      }
+    ],
+    "boost-headers-000.json.gz": [
+      {
+        "file": "boost-1.88.0-000-0db90f524a088613.bin",
+        "bytes": 3881801,
+        "sha256": "0db90f524a088613ffc2c26243e1baa1794dee3afaf7993ec5cc6be25a197ee4"
+      }
+    ],
+    "boost-headers-001.json.gz": [
+      {
+        "file": "boost-1.88.0-001-574e22cc79ac6be0.bin",
+        "bytes": 5759144,
+        "sha256": "574e22cc79ac6be0eb5616c157a22ba1e125be14956945a5d449196a64af8bfd"
+      }
+    ],
+    "boost-headers-002.json.gz": [
+      {
+        "file": "boost-1.88.0-002-281469320da9eb6b.bin",
+        "bytes": 2636111,
+        "sha256": "281469320da9eb6bf258759fe1c8d70efc3e9d3fed6ba52e311816edce49cc6e"
+      }
+    ],
+    "boost-headers-003.json.gz": [
+      {
+        "file": "boost-1.88.0-003-77f142e5070e6a92.bin",
+        "bytes": 3522407,
+        "sha256": "77f142e5070e6a926464851a6b60511e0970321fc9982920b2fa34627457d09f"
+      }
+    ]
+  },
+  "boostHeaders": {
+    "version": "1.88.0",
+    "files": [
+      "boost-headers-000.json.gz",
+      "boost-headers-001.json.gz",
+      "boost-headers-002.json.gz",
+      "boost-headers-003.json.gz"
+    ],
+    "headerCount": 16010
+  }
+}

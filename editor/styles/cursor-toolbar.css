@@ -1,0 +1,110 @@
+/* Thumb-sized controls follow the visible screen, including the iOS keyboard. */
+html {
+  --cursor-dock-height: 66px;
+  --cursor-dock-overlap: 12px;
+}
+html:has(.cursor-dock) {
+  scroll-padding-bottom: calc(
+    var(--cursor-dock-height) + env(safe-area-inset-bottom, 0px) + 8px
+  );
+}
+.cursor-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(
+    var(--visual-viewport-top, 0px) + var(--visual-viewport-height, 100dvh)
+  );
+  z-index: 30;
+  transform: translateY(-100%);
+  height: calc(
+    var(--cursor-dock-height) + var(--cursor-dock-overlap) +
+      env(safe-area-inset-bottom, 0px)
+  );
+  padding: 6px max(12px, env(safe-area-inset-right, 0px))
+    calc(6px + env(safe-area-inset-bottom, 0px))
+    max(12px, env(safe-area-inset-left, 0px));
+  border-top: 1px solid #3b4b34;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.cursor-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 32px) minmax(0, 1.2fr) minmax(
+      0,
+      1.5fr
+    ) repeat(3, 32px);
+  gap: 3px;
+  max-width: 540px;
+  margin: 0 auto;
+  min-width: 0;
+}
+.cursor-controls[data-reversed='true'] {
+  grid-template-columns: repeat(3, 32px) minmax(0, 1.5fr) minmax(
+      0,
+      1.2fr
+    ) repeat(3, 32px);
+}
+.cursor-dock button {
+  height: 52px;
+  min-width: 44px;
+  padding: 0 4px;
+  touch-action: manipulation;
+  border-radius: 7px;
+  font-size: 10px;
+  flex-direction: column;
+  gap: 3px;
+}
+.cursor-controls > .cursor-icon-action {
+  min-width: 32px;
+  padding: 0;
+}
+.cursor-dock .cursor-trackpad {
+  min-width: 0;
+  touch-action: none;
+  cursor: grab;
+  white-space: normal;
+  border: 1px solid #45573b;
+  -webkit-touch-callout: none;
+}
+.cursor-trackpad span {
+  font-size: 10px;
+  line-height: 1.5;
+}
+.cursor-dock .cursor-trackpad[data-active='true'] {
+  cursor: grabbing;
+}
+
+.cursor-dock {
+  background: #10243a;
+  border-top-color: #3b6486;
+  box-shadow: 0 -8px 22px -12px #020b16;
+}
+.cursor-dock button {
+  color: #c4e6f8;
+}
+.cursor-dock .cursor-history-action {
+  color: var(--primary);
+}
+.cursor-dock .cursor-history-action:disabled {
+  color: var(--muted-foreground);
+  opacity: 0.35;
+}
+.cursor-dock .cursor-trackpad {
+  background: #1b4260;
+  color: #e4f7ff;
+  border-color: #4d82a7;
+}
+.cursor-dock .cursor-trackpad[data-active='true'] {
+  background: #28658b;
+  border-color: #a5e5ff;
+}
+.cursor-dock .selection-trackpad {
+  color: #e4f7ff;
+  border-color: #4d82a7;
+  background: #1b4260;
+}
+.cursor-controls > button:active {
+  background: #315f81;
+}
