@@ -3,6 +3,12 @@ import { readFile, writeFile, access } from 'node:fs/promises';
 // Vite inventories bundled JS; CSS, copied UI code and the prebuilt compiler
 // need their separate notices. Fail publication if a bundled JS text is absent.
 const root = new URL('../', import.meta.url);
+const terms = await readFile(new URL('../LICENSE', root), 'utf8');
+for (const name of ['LICENSE', '../packages/flick-keyboard/LICENSE', 'dist/client/mobile-license.txt']) {
+  if (await readFile(new URL(name, root), 'utf8') !== terms) {
+    throw new Error(`License differs from the repository LICENSE: ${name}`);
+  }
+}
 const supplement = await readFile(new URL('public/vendor/vite-plugin-rsc.LICENSE.txt', root), 'utf8');
 for (const name of ['dist/client/third-party-licenses.md', 'dist/server/third-party-licenses.md', 'dist/server/ssr/third-party-licenses.md']) {
   const file = new URL(name, root);

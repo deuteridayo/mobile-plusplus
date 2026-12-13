@@ -180,11 +180,12 @@ WASM本体は変更せず、YoWASPのJavaScript側に分割資材の読み込み
 `npm run benchmark:compiler` では読込、コンパイル、リンク、再実行の時間を計測します。`npm run benchmark:compiler -- --baseline` はPCHを使わない場合の比較用です。結果は計測した端末とコードに依存します。
 
 
-## 第三者のライセンス
+## ライセンス
 
-同梱する第三者のコード、コンパイラ、ヘッダー、アイコン、CSSには、それぞれの元のライセンスが適用されます。
+mobile++ のうち deuteridayo が著作権を持つコードと文書には[独自の利用許諾条件](LICENSE)が適用されます。同梱する第三者のコード、コンパイラ、ヘッダー、アイコン、CSSにはそれぞれのライセンスが適用されます。
 
-公開サイトのメニューにある「第三者ライセンスと変更点」から第三者表記を確認できます。
+公開サイトのメニューで「ライセンス」を開くと、mobile++ の利用許諾条件と第三者のライセンスを確認できます。
+利用許諾条件を更新するときは、リポジトリ直下の `LICENSE` と同じ内容を `editor/LICENSE`、`packages/flick-keyboard/LICENSE`、`editor/public/mobile-license.txt` にも反映してください。
 ビルド時にはJavaScript依存のライセンス一覧を生成し、本文の欠落を検査します。
 手動配布物とCSSの表記は [public/toolchain/NOTICE.md](public/toolchain/NOTICE.md) を参照してください。
 
