@@ -1,5 +1,7 @@
 # mobile++
 
+[mobile++を開く](https://mobile-cpp.deuteridayo.jp/)
+
 スマホコーディング用エディタ。C++をブラウザ内のClangでWASMにコンパイルし、そのままブラウザ内で実行します。
 
 アプリ本体は [`editor/`](editor/) にあります。セットアップと対応範囲は
