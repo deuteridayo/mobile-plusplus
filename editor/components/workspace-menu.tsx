@@ -340,6 +340,16 @@ export default function WorkspaceMenu({
                   ）名義で自撮りを載せたりもしてます。フォローしてくれると励みになります！
                 </p>
               </details>
+              <div className="workspace-menu-help">
+                <a
+                  className="inline-flex min-h-11 items-center"
+                  href="https://github.com/deuteridayo/mobile-plusplus"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHubリポジトリ ↗
+                </a>
+              </div>
               <details name="workspace-help" className="workspace-menu-help">
                 <summary>第三者ライセンス</summary>
                 <p>
