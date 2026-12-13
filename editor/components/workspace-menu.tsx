@@ -360,12 +360,12 @@ export default function WorkspaceMenu({
                 </a>
               </div>
               <details name="workspace-help" className="workspace-menu-help">
-                <summary>第三者ライセンス</summary>
+                <summary>ライセンス</summary>
                 <p>
-                  同梱しているライブラリにはそれぞれの元のライセンスが適用されます。
+                  mobile++の利用許諾条件と、同梱している第三者ライセンスを確認できます。
                 </p>
                 <a href="/licenses.html" target="_blank" rel="noreferrer">
-                  第三者ライセンスと変更点 ↗
+                  ライセンスを見る ↗
                 </a>
               </details>
             </>
