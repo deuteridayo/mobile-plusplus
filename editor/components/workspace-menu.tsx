@@ -359,15 +359,16 @@ export default function WorkspaceMenu({
                   GitHubリポジトリ ↗
                 </a>
               </div>
-              <details name="workspace-help" className="workspace-menu-help">
-                <summary>ライセンス</summary>
-                <p>
-                  mobile++の利用許諾条件と、同梱している第三者ライセンスを確認できます。
-                </p>
-                <a href="/licenses.html" target="_blank" rel="noreferrer">
-                  ライセンスを見る ↗
+              <div className="workspace-menu-help">
+                <a
+                  className="inline-flex min-h-11 items-center"
+                  href="/licenses/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  ライセンス ↗
                 </a>
-              </details>
+              </div>
             </>
           )}
         </Dialog.Popup>

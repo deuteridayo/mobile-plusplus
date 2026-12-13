@@ -11,6 +11,6 @@
 <li>CSS・UI部品（MIT）：<a href="/vendor/shadcn.LICENSE.txt">shadcn</a>、<a href="/vendor/tailwindcss.LICENSE.txt">Tailwind CSS</a>、<a href="/vendor/tw-animate-css.LICENSE.txt">tw-animate-css</a></li>
 </ul>
 <script>
-fetch('/LICENSE').then(r=>{if(!r.ok)throw new Error('license unavailable');return r.text()}).then(t=>{document.getElementById('mobile-license').textContent=t}).catch(()=>{document.getElementById('mobile-license').textContent='利用許諾条件を読み込めませんでした。GitHubのLICENSEをご確認ください。'})
+fetch('/mobile-license.txt').then(r=>{if(!r.ok)throw new Error('license unavailable');return r.text()}).then(t=>{document.getElementById('mobile-license').textContent=t}).catch(()=>{document.getElementById('mobile-license').textContent='利用許諾条件を読み込めませんでした。GitHubのLICENSEをご確認ください。'})
 </script>
 </main></html>
